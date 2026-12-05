@@ -65,6 +65,11 @@ local function configure_lsp()
         capabilities = capabilities,
     })
 
+    -- Elixir
+    vim.lsp.config("elixirls", {
+        capabilities = capabilities
+    })
+
     -- Gleam
     vim.lsp.config("gleam", {
         capabilities = capabilities,
@@ -91,21 +96,6 @@ local function configure_lsp()
 
     -- OCaml
     vim.lsp.config("ocamllsp", {
-        cmd = { "ocamllsp" },
-        filetypes = {
-            "ocaml",
-            "menhir",
-            "ocamlinterface",
-            "ocamllex",
-            "reason",
-            "dune",
-            "ml"
-        },
-        root_markers = {
-            { "dune-project", "dune-workspace" },
-            { "*.opam", "opam", "esy.json", "package.json" },
-            { ".git" }
-        },
         capabilities = capabilities
     })
 

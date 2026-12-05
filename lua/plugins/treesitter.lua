@@ -1,7 +1,9 @@
 local parsers = {
     "bash",
     "c",
+    "elixir",
     "go",
+    "heex",
     "html",
     "lua",
     "luadoc",
