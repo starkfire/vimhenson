@@ -65,10 +65,12 @@ local function configure_lsp()
         capabilities = capabilities,
     })
 
+    -- Gleam
     vim.lsp.config("gleam", {
         capabilities = capabilities,
     })
 
+    -- Nim
     vim.lsp.config("nim_langserver", {
         settings = {
             nim = {
@@ -87,7 +89,25 @@ local function configure_lsp()
         capabilities = capabilities
     })
 
-    vim.lsp.enable("gleam")
+    -- OCaml
+    vim.lsp.config("ocamllsp", {
+        cmd = { "ocamllsp" },
+        filetypes = {
+            "ocaml",
+            "menhir",
+            "ocamlinterface",
+            "ocamllex",
+            "reason",
+            "dune",
+            "ml"
+        },
+        root_markers = {
+            { "dune-project", "dune-workspace" },
+            { "*.opam", "opam", "esy.json", "package.json" },
+            { ".git" }
+        },
+        capabilities = capabilities
+    })
 
     vim.diagnostic.config({
         underline = true,
