@@ -74,6 +74,7 @@ local function configure_lsp()
     vim.lsp.config("gleam", {
         capabilities = capabilities,
     })
+    vim.lsp.enable("gleam") -- Gleam is not managed by Mason
 
     -- Nim
     vim.lsp.config("nim_langserver", {
