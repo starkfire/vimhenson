@@ -10,6 +10,7 @@ return {
             "saadparwaiz1/cmp_luasnip",
             "L3MON4D3/LuaSnip",
             "rafamadriz/friendly-snippets",
+            "windwp/nvim-autopairs",
         },
         opts = function()
             local cmp = require("cmp")
@@ -70,12 +71,23 @@ return {
             local cmp = require("cmp")
 
             cmp.setup(opts)
+
+            -- automatically add `()` when confirming functions or methods, except Haskell
+            local ok, cmp_autopairs = pcall(require, "nvim-autopairs.completion.cmp")
+            
+            if ok then
+                cmp.event:on("confirm_done", cmp_autopairs.on_confirm_done({
+                    filetypes = { haskell = false },
+                }))
+            end
+            
             cmp.setup.cmdline("/", {
                 mapping = cmp.mapping.preset.cmdline(),
                 sources = {
                     { name = "buffer" },
                 },
             })
+            
             cmp.setup.cmdline(":", {
                 mapping = cmp.mapping.preset.cmdline(),
                 sources = cmp.config.sources({

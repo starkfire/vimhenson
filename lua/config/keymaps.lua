@@ -22,15 +22,6 @@ map('n', "<leader><Down>", ":wincmd j<CR>")
 map('n', "<leader><Left>", ":wincmd h<CR>")
 map('n', "<leader><Right>", ":wincmd l<CR>")
 
--- pair completion
-map('i', '{', '{}<Esc>ha')
-map('i', '(', '()<Esc>ha')
-map('i', '[', '[]<Esc>ha')
-map('i', '<', '<><Esc>ha')
-map('i', '"', '""<Esc>ha')
-map('i', "'", "''<Esc>ha")
-map('i', "`", "``<Esc>ha")
-
 -- pair completion via word selection
 vim.keymap.set('v', '<leader>"', function() autowrap.wrap('"', '"') end, default_set_opts)
 vim.keymap.set('v', "<leader>'", function() autowrap.wrap("'", "'") end, default_set_opts)
