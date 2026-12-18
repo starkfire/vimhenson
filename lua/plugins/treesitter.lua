@@ -1,6 +1,7 @@
 local parsers = {
     "bash",
     "c",
+    "cpp",
     "go",
     "html",
     "lua",
@@ -14,6 +15,7 @@ local parsers = {
     "javascript",
     "typescript",
     "tsx",
+    "vue",
     "jsdoc",
     "python",
     "rust",
