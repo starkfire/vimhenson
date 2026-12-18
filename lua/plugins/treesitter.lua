@@ -2,7 +2,9 @@ local parsers = {
     "bash",
     "c",
     "cpp",
+    "elixir",
     "go",
+    "heex",
     "html",
     "lua",
     "luadoc",
@@ -22,11 +24,6 @@ local parsers = {
     "xml",
     "yaml",
 }
-
--- Incremental selection (`an`/`in`/`]n`/`[n`/`]N`/`[N`) is a Neovim core
--- default (runtime/lua/vim/_core/defaults.lua, vim.treesitter._select) as of
--- v0.12 — no plugin config needed; nvim-treesitter's `main` branch dropped
--- its own `incremental_selection` module in favor of this.
 
 return {
     "nvim-treesitter/nvim-treesitter",

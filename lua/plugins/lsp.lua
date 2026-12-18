@@ -65,10 +65,18 @@ local function configure_lsp()
         capabilities = capabilities,
     })
 
+    -- Elixir
+    vim.lsp.config("elixirls", {
+        capabilities = capabilities
+    })
+
+    -- Gleam
     vim.lsp.config("gleam", {
         capabilities = capabilities,
     })
+    vim.lsp.enable("gleam") -- Gleam is not managed by Mason
 
+    -- Nim
     vim.lsp.config("nim_langserver", {
         settings = {
             nim = {
@@ -87,7 +95,10 @@ local function configure_lsp()
         capabilities = capabilities
     })
 
-    vim.lsp.enable("gleam")
+    -- OCaml
+    vim.lsp.config("ocamllsp", {
+        capabilities = capabilities
+    })
 
     vim.diagnostic.config({
         underline = true,
